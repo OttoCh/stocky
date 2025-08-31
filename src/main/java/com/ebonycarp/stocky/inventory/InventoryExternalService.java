@@ -1,9 +1,10 @@
 package com.ebonycarp.stocky.inventory;
 
-import com.ebonycarp.stocky.dto.Inventory;
-import com.ebonycarp.stocky.dto.Tag;
+import com.ebonycarp.stocky.buysell.BuySellExternalDTO;
 import com.ebonycarp.stocky.inventory.internal.InventoryInternalService;
-import com.ebonycarp.stocky.tag.TagService;
+import com.ebonycarp.stocky.inventory.model.Inventory;
+import com.ebonycarp.stocky.inventory.tag.Tag;
+import com.ebonycarp.stocky.inventory.tag.TagService;
 import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,11 +20,10 @@ import java.util.Random;
 @Service
 @Slf4j
 @AllArgsConstructor
-public class InventoryService {
-
+public class InventoryExternalService implements InventoryExternalAPI{
 
     private final TagService tagService;
-    private final InventoryInternalService inventoryInternalService;
+    private final InventoryInternalAPI inventoryInternalService;
     private final ApplicationEventPublisher events;
 
     @PostConstruct
@@ -48,11 +48,11 @@ public class InventoryService {
             inv.setUnit("pcs");
             inv.setQuantity(BigDecimal.valueOf(random.nextInt(100) + 1));
             inv.setDescription("Random item " + i);
-            inv.setTags(new HashSet<>(List.of(
-                    allTags.get(random.nextInt(allTags.size()))
+            inv.setTagId(new HashSet<>(List.of(
+                    Integer.valueOf(random.nextInt(allTags.size())).longValue()
             )));
             log.info("Publishing inventory item: {}", inv);
-            inventoryInternalService.addInventoryItem(inv);
+            inventoryInternalService.save(inv);
 
 //            NewInventory newInventory = new NewInventory(this, inv);
 //            events.publishEvent(newInventory);
@@ -112,34 +112,25 @@ public class InventoryService {
 
     public void createItem(@NotNull Inventory inventory) {
         log.info("Add new inventory item to warehouse: {}", inventory);
-        inventoryInternalService.addInventoryItem(inventory);
+        inventoryInternalService.save(inventory);
     }
 
-    public void increaseInventoryItemQuantity(Long id, BigDecimal quantity) {
-        Inventory inventory = inventoryInternalService.getOneInventoryItem(id);
-        if (inventory == null) {
-            log.warn("Inventory item with ID {} not found", id);
-            return;
-        }
-        inventory.setQuantity(inventory.getQuantity().add(quantity));
-        log.info("Add inventory item quantity for ID {} by {}", id, quantity);
-        inventoryInternalService.updateInventoryItem(inventory);
-    }
-
-    public void reduceInventoryItemQuantity(Long id, BigDecimal quantity) {
-        Inventory inventory = inventoryInternalService.getOneInventoryItem(id);
-        if (inventory == null) {
-            log.warn("Inventory item with ID {} not found", id);
-            return;
-        }
-        inventory.setQuantity(inventory.getQuantity().subtract(quantity));
-        log.info("Reduced inventory item quantity for ID {} by {}", id, quantity);
-        inventoryInternalService.updateInventoryItem(inventory);
-    }
 
     public Inventory getReferenceById(Long id) {
         return inventoryInternalService.getReferenceById(id);
     }
+
+    public InventoryDTO addNewInventory(InventoryDTO newInventory) {
+        log.info("[EXTERNAL] Add new inventory item to warehouse: {}", newInventory);
+        Inventory inventory = inventoryInternalService.save(Inventory.convert(newInventory));
+        return Inventory.convert(inventory);
+    }
+
+    public void handleNewTransaction(BuySellExternalDTO buySellExternalDTO) {
+        log.info("[EXTERNAL] Handle new transaction {}", buySellExternalDTO);
+        inventoryInternalService.handleNewTransaction(buySellExternalDTO);
+    }
+
 
 
 }

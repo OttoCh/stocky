@@ -1,4 +1,4 @@
-package com.ebonycarp.stocky.dto;
+package com.ebonycarp.stocky.inventory.tag;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

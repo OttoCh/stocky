@@ -1,7 +1,7 @@
-package com.ebonycarp.stocky.inventory;
+package com.ebonycarp.stocky.inventory.internal;
 
-import com.ebonycarp.stocky.dto.Inventory;
-import com.ebonycarp.stocky.inventory.internal.InventoryInternalService;
+import com.ebonycarp.stocky.inventory.InventoryExternalService;
+import com.ebonycarp.stocky.inventory.model.Inventory;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -21,16 +21,16 @@ public class InventoryController {
     InventoryInternalService inventoryInternalService;
 
     @Autowired
-    InventoryService inventoryService;
+    InventoryExternalService inventoryExternalService;
 
-    @GetMapping(path = "/", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(path = "/v1", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<Inventory> getAllInventories() {
         return inventoryInternalService.getAllInventoryItems();
     }
 
-    @GetMapping(path = "/update", produces = MediaType.APPLICATION_JSON_VALUE)
-    public void updateInventories() {
-        inventoryService.reduceInventoryItemQuantity(1L, new BigDecimal(10));
-    }
+//    @GetMapping(path = "/update", produces = MediaType.APPLICATION_JSON_VALUE)
+//    public void updateInventories() {
+//        inventoryExternalService.reduceInventoryItemQuantity(1L, new BigDecimal(10));
+//    }
 
 }

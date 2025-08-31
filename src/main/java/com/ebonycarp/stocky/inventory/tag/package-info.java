@@ -8,4 +8,4 @@
  * @author Otto
  * @version 1.0
  */
-package com.ebonycarp.stocky.tag;
+package com.ebonycarp.stocky.inventory.tag;

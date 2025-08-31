@@ -1,24 +1,24 @@
 package com.ebonycarp.stocky.buysell.internal;
 
-import com.ebonycarp.stocky.dto.BuySell;
+import com.ebonycarp.stocky.buysell.BuySellInternalAPI;
+import com.ebonycarp.stocky.buysell.model.BuySell;
+import com.ebonycarp.stocky.buysell.model.BuySellStatus;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor
-public class BuySellInternalService {
+@Slf4j
+public class BuySellInternalService implements BuySellInternalAPI {
 
     private final BuySellRepository buySellRepository;
 
     public List<BuySell> findAll() {
         return buySellRepository.findAll();
-    }
-
-    public Optional<BuySell> findById(Long id) {
-        return buySellRepository.findById(id);
     }
 
     public BuySell save(BuySell buySell) {
@@ -31,5 +31,17 @@ public class BuySellInternalService {
     }
 
     public BuySell getReferenceById(Long id) { return buySellRepository.getReferenceById(id); }
+
+    public BuySell getById(Long id) {
+        return buySellRepository.findById(id).orElseThrow();
+    }
+
+    public BuySell createNewTransaction(BuySell buySell) {
+        // Sanitize input
+        buySell.setTimestamp(LocalDateTime.now());
+        buySell.setStatus(BuySellStatus.WAITING_FOR_CONFIRMATION);
+        log.info("[INTERNAL] Create new transaction: {}", buySell);
+        return buySellRepository.save(buySell);
+    }
 
 }

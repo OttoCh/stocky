@@ -1,7 +1,7 @@
 package com.ebonycarp.stocky;
 
-import com.ebonycarp.stocky.dto.Inventory;
-import com.ebonycarp.stocky.inventory.InventoryService;
+import com.ebonycarp.stocky.inventory.model.Inventory;
+import com.ebonycarp.stocky.inventory.InventoryExternalService;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
 import org.springframework.modulith.test.ApplicationModuleTest;
@@ -11,7 +11,7 @@ import org.springframework.modulith.test.PublishedEvents;
 @RequiredArgsConstructor
 public class InventoryIntegrationTest {
 
-    private final InventoryService inventoryService;
+    private final InventoryExternalService inventoryExternalService;
 
     @Test
     void publishInventory(PublishedEvents events) {

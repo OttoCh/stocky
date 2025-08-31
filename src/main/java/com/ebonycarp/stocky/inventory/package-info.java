@@ -9,7 +9,4 @@
  * @version 1.0
  */
 
-@org.springframework.modulith.ApplicationModule(
-        allowedDependencies = "tag"
-)
 package com.ebonycarp.stocky.inventory;

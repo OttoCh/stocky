@@ -1,7 +1,7 @@
 /**
- * This module is core inventory management feature
+ * This module is core transaction handler feature
  * <p>
- *     Since inventory must have dependencies on tag, we allow this dependency in the module definition.
+ *     All transaction done will be created on this
  * </p>
  *
  * @since 1.0
@@ -9,7 +9,5 @@
  * @version 1.0
  */
 
-@org.springframework.modulith.ApplicationModule(
-//        allowedDependencies = {"inventory", "inventoryService"}
-)
+
 package com.ebonycarp.stocky.buysell;

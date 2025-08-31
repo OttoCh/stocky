@@ -1,4 +1,4 @@
-package com.ebonycarp.stocky.buysell;
+package com.ebonycarp.stocky.buysell.model;
 
 public enum BuySellStatus {
 

@@ -1,6 +1,5 @@
-package com.ebonycarp.stocky.tag;
+package com.ebonycarp.stocky.inventory.tag;
 
-import com.ebonycarp.stocky.dto.Tag;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
